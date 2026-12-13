@@ -2,6 +2,19 @@
 
 This project uses Markdown, MkDocs, and Read the Docs (RTD). Documentation is part of the deliverable: when a change affects user-visible behavior, APIs, configuration, operations, architecture, or testing, update the relevant documentation in the same pull request as the change.
 
+## Policy at a glance
+
+| If your change... | Update... | Example |
+|---|---|---|
+| Adds or changes an API endpoint or payload | The OpenAPI specification and the relevant service reference | A new `status` field belongs in the API schema and its response example. |
+| Changes configuration, setup, or runtime behavior | The relevant service reference or guide | A new environment variable needs its name, purpose, safe example, and default documented. |
+| Changes an architectural decision | An ADR under `docs/architecture/adr/` and affected references | Record why a new message broker was selected, not only how to configure it. |
+| Changes operations or recovery steps | The relevant runbook under `docs/runbooks/` | Update the restart and verification steps when a service's health check changes. |
+| Changes test commands or coverage expectations | The testing section of the service reference or a testing page | Document the command contributors can run and what it verifies. |
+| Fixes a typo or clarifies existing behavior | The page where that information already lives | Keep the correction focused; no new page is needed. |
+
+**Rule of thumb:** if a user, operator, or contributor would follow different steps or observe different behavior after your change, update the page they rely on in the same pull request.
+
 ## Where documentation lives
 
 Only content under `docs/` is published. Add or update pages in the existing area that best fits the subject:
@@ -26,6 +39,27 @@ For a new service or documentation area, create a focused folder with an `index.
 - Keep changes focused. Coordinate with the relevant maintainers when changing shared or service-owned pages; do not leave affected documentation stale when implementation changes.
 
 For implementation references, start from `docs/templates/imp-technical-doc.md` and cover the feature's purpose, design, interfaces, data, configuration, errors, how to run and test it, and known limitations as applicable.
+
+## Write examples readers can trust
+
+Prefer a complete, verifiable instruction over a vague claim:
+
+| Avoid | Prefer |
+|---|---|
+| “Set up the service as usual.” | Name the prerequisites, exact command, expected result, and any cleanup step. |
+| “The API returns the waste report.” | Show the endpoint, a representative response, and relevant error behavior; keep it consistent with the OpenAPI specification. |
+| A command with a real token or personal data | A clearly fictional placeholder such as `<YOUR_API_TOKEN>` and synthetic example data. |
+| A link that works only from your machine | A relative link to a tracked page or asset, then verify it in the strict build. |
+
+For procedures, use this pattern where it fits:
+
+1. **Purpose:** what the reader will accomplish.
+2. **Before you start:** access, tools, or assumptions they need.
+3. **Steps:** commands or actions in the order they should be performed.
+4. **Verify:** observable output or state that confirms success.
+5. **Troubleshoot:** likely failures and safe recovery steps.
+
+Not every page needs all five sections. Keep the structure proportional to the task, and do not invent commands or behavior that have not been verified.
 
 ### OpenAPI specifications
 
@@ -53,3 +87,21 @@ To preview edits while writing, run `mkdocs serve` and open <http://127.0.0.1:80
 The `docs` GitHub Actions workflow runs for pull requests and pushes to `main` that change `docs/**`, `mkdocs.yml`, `.readthedocs.yaml`, or the workflow itself. It installs the pinned documentation dependencies, runs `mkdocs build --strict`, and uploads the built site as an artifact. It can also be started manually with `workflow_dispatch`.
 
 Keep documentation changes under `docs/` so they match the workflow's path filter. The pull request check must pass before merge. After a merge to `main`, Read the Docs rebuilds and publishes the configured site; check the RTD build result if a documentation change does not appear online. Changes to files outside the workflow's path filter do not, by themselves, run the docs check.
+
+```mermaid
+flowchart LR
+    A["Edit docs/"] --> B["Open pull request"]
+    B --> C["Docs CI: mkdocs build --strict"]
+    C -->|pass| D["Merge to main"]
+    D --> E["Read the Docs rebuilds and publishes"]
+    C -->|fail| F["Fix warnings, links, or config"]
+    F --> B
+```
+
+### Pull request checklist
+
+- [ ] Updated the page used by the affected reader; added an ADR or OpenAPI update when applicable.
+- [ ] Checked facts, commands, examples, links, and images against the current implementation.
+- [ ] Used fictional values and added alternative text for informative images.
+- [ ] Ran `mkdocs build --strict` and resolved warnings and errors.
+- [ ] Confirmed the docs CI check passes; after merge, checked the Read the Docs build if the live page does not update.

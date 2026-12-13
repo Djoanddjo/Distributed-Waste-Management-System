@@ -4,6 +4,8 @@
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Capstone Project](https://img.shields.io/badge/Capstone-Distributed%20Systems%20%26%20Cloud-blue)]()
 
+**Documentation:** [Browse the docs](docs/index.md) · [Documentation contribution policy](docs/CONTRIBUTING-docs.md)
+
 > A cloud‑native, microservices‑based platform that **geolocates waste in real time**, renders it on a **color‑coded map** encoding waste volume and road accessibility, and exposes a **cloud service to view, update, and dispatch SPF collection requests** from any device.
 
 ---
