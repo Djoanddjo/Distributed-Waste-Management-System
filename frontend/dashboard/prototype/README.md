@@ -1,9 +1,8 @@
 # Livrable IMP — Vue cartographique et filtres (CARD)
-
-**Projet :** Distributed Waste Management System (DWMS)
-**Fonctionnalité 40 :** Map view & filters · **Objectif :** 2
-**Branche :** `feat/obj2/fe-map` · **Dépendance :** fonctionnalité 24 (viewport) · **Semaine :** W5
-**Auteur (IMP) :** Djoanddjo (identifiant GitHub) · **Date :** 14/12/2026
+- **Projet :** Distributed Waste Management System (DWMS)
+- **Fonctionnalité 40 :** Map view & filters · **Objectif :** 2
+- **Branche :** `feat/obj2/fe-map` · **Dépendance :** fonctionnalité 24 (viewport) · **Semaine :** W5
+- **Auteur (IMP) :** Djoanddjo (identifiant GitHub) · **Date :** 14/12/2026
 
 ---
 
